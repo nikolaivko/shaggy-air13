@@ -1,0 +1,130 @@
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101010"><title>SHAGGY — DJ & Artist</title><meta name="description" content="SHAGGY — DJ и артист. Фотографии, выступления и контакты для сотрудничества."><link rel="preload" href="./DelaGothicOne-site.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="./Unbounded.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=17-flat"><link rel="stylesheet" href="polish.css?v=17-flat"><link rel="icon" href="./shaggy-chrome.png" type="image/png"><link rel="stylesheet" href="brand.css?v=18-panorama">
+</head><body>
+<svg class="brand-filter" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- SHAGGY: 643.808 × 190. All letters share one photo and one coordinate system. -->
+    <path id="poster-g" d="M211 70H172V45Q172 32 162 32T152 45V145Q152 158 162 158T172 145V118H160V87H211V188H188L183 174Q173 190 151 190Q113 190 113 145V47Q113 0 162 0T211 47Z"/>
+    <clipPath id="artist-panorama" clipPathUnits="objectBoundingBox" transform="scale(.001553259 .005263158)">
+      <path d="M96 62H59V44Q59 32 49 32T39 44V51C39 75 97 80 97 127V143Q97 190 49 190T0 144V122H39V146Q39 158 49 158T59 146V137C59 111 1 108 1 59V46Q1 0 49 0T96 46Z"/>
+      <path d="M105 2H144V76H163V2H202V188H163V112H144V188H105Z"/>
+      <path transform="translate(209.404 0)" d="M22 2H86L108 188H66L63 150H45L42 188H0Z"/>
+      <use href="#poster-g" x="211.808"/>
+      <use href="#poster-g" x="317.808"/>
+      <path transform="translate(211.808 0)" d="M320 2H362L376 79L391 2H432L395 118V188H356V118Z"/>
+    </clipPath>
+    <filter id="chrome-cutout" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="luminanceToAlpha"/>
+      <feComponentTransfer result="cutout">
+        <feFuncA type="linear" slope="40" intercept="-0.8"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="cutout" operator="in"/>
+    </filter>
+    <filter id="venue-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix values="0 0 0 0 .98  0 0 0 0 .99  0 0 0 0 1  .24 .78 .08 0 -.055"/>
+    </filter>
+  </defs>
+</svg>
+<div class="opening-screen" aria-hidden="true" hidden>
+  <img src="./shaggy-chrome.png" alt="" width="2172" height="724" decoding="async">
+</div>
+<script>
+(() => {
+  const opening = document.querySelector('.opening-screen');
+  if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const start = performance.now();
+  const minimum = 1400;
+  let readyTimer;
+  let revealed = false;
+  opening.hidden = false;
+  const deadline = setTimeout(reveal, 2200);
+
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    clearTimeout(deadline);
+    clearTimeout(readyTimer);
+    document.removeEventListener('playing', onPlaying, true);
+    document.removeEventListener('keydown', reveal, true);
+    opening.classList.add('is-leaving');
+    setTimeout(() => opening.remove(), 420);
+  }
+
+  function afterMinimum() {
+    if (revealed || readyTimer) return;
+    readyTimer = setTimeout(reveal, Math.max(0, minimum - (performance.now() - start)));
+  }
+
+  function onPlaying(event) {
+    if (event.target.closest?.('#shaggy-cover')) afterMinimum();
+  }
+
+  document.addEventListener('playing', onPlaying, true);
+  document.addEventListener('keydown', reveal, { once: true, capture: true });
+  opening.addEventListener('pointerdown', reveal, { once: true });
+  window.addEventListener('pageshow', event => { if (event.persisted) reveal(); });
+})();
+</script>
+
+<header class="reference-nav"><a class="brand" href="#home" aria-label="SHAGGY — на главную"><img src="./shaggy-chrome.png" alt="SHAGGY" width="2172" height="724" decoding="async"></a><button class="menu-button" aria-label="Открыть меню" aria-controls="site-menu" aria-expanded="false"><span></span><span></span><span></span></button></header>
+<dialog id="site-menu" aria-label="Меню SHAGGY"><button class="menu-close" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><p class="menu-wordmark"><img src="./shaggy-chrome.png" alt="SHAGGY" width="2172" height="724" decoding="async"></p><nav aria-label="Главная навигация"><a href="#home">Главная</a><a href="#about">Артист</a><a href="#all-photos">Кадры</a><a href="#clubs">Площадки</a><a href="#b2b">B2B &amp; F2F</a><a href="#live">Видео</a><a href="rider.html">Технический райдер</a><a href="#contact">Контакты</a></nav><div class="menu-social"><a href="https://www.instagram.com/dj.shaggy_13/" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 25 25 7M7 7h18v18" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="https://t.me/airshaggy" target="_blank" rel="noopener">Telegram <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 25 25 7M7 7h18v18" stroke="currentColor" stroke-width="1.6"/></svg></a></div><a class="menu-booking" href="https://t.me/SHAGGYAIR13" target="_blank" rel="noopener">Сотрудничество <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 25 25 7M7 7h18v18" stroke="currentColor" stroke-width="1.6"/></svg></a></dialog>
+<main><section class="hero personal-hero" id="home"><div id="shaggy-cover"><div class="cover is-live"><div class="cover-visual"><video src="./hero-6101.mp4?v=30fps1" poster="./hero-6101-poster.jpg" preload="auto" autoplay muted loop playsinline webkit-playsinline></video></div><p class="cover-role"><span>DJ <b>&amp;</b></span><span>ARTIST</span></p><div class="cover-intro"><p>DJ &amp; artist</p><p><span>За пультом —</span> <span>в центре событий.</span></p></div><div class="scene-switch" aria-label="Управление видео"><button class="video-toggle" aria-label="Приостановить ролик"></button></div><div class="cover-name"><h1 class="hero-logo"><img src="./shaggy-chrome.png" alt="SHAGGY" fetchpriority="high"></h1></div><div class="cover-bottom"><a href="https://t.me/SHAGGYAIR13" target="_blank" rel="noopener">Букинг и сотрудничество</a><a href="#about">Ближе к сцене</a></div></div></div></section>
+<section class="artist-intro" id="about">
+  <div class="intro-content">
+    <h2 class="scroll-statement">Свой звук.<br>Свой ритм.</h2>
+    <div class="intro-description"><details open class="artist-bio"><summary>Подробнее об артисте</summary><p>SHAGGY — диджей, артист и представитель современной клубной культуры. Его музыкальный почерк объединяет жанры, культуры и направления: от Afro и Latino до House, EDM, Big Room, Hip-Hop и Pop.</p><p>Для него DJ-сет — возможность создавать атмосферу, управлять энергией танцпола и превращать выступление в полноценное музыкальное шоу.</p></details></div>
+    <a class="split-action" href="https://www.instagram.com/dj.shaggy_13/" target="_blank" rel="noopener"><span>Ближе к SHAGGY</span><span><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 25 25 7M7 7h18v18" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+  </div>
+  <div class="artist-type" role="img" aria-label="SHAGGY — панорамный портрет артиста в буквах H, A и G">
+    <img src="./client-9.webp" alt="" width="1024" height="1280" decoding="async" loading="lazy"
+         srcset="./client-9-w360.webp 360w, ./client-9-w720.webp 720w, ./client-9.webp 1024w"
+         sizes="(max-width: 700px) 57vw, 51vw">
+  </div>
+</section>
+<section class="media-section scroll-gallery" id="all-photos"><div class="gallery-sticky"><div class="gallery-heading"><h2>В объективе.</h2><div class="gallery-info"><p>На сцене. За кулисами. В движении.</p>
+<button class="gallery-toggle" type="button" aria-label="Остановить прокрутку фотографий" aria-controls="photo-track" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M7 4h3v16H7zm7 0h3v16h-3z"/><path class="play-icon" d="M6 3l14 9-14 9Z"/></svg>
+</button></div></div><div id="photo-track" class="media-rail" tabindex="0" aria-label="Галерея фотографий, листайте вправо"><a class="photo-open media-card" href="./client-7.webp"><img src="./client-7.webp" alt="SHAGGY в чёрной футболке, вид со спины" loading="lazy" width="889" height="1280" decoding="async" srcset="./client-7-w360.webp 360w, ./client-7-w720.webp 720w, ./client-7.webp 889w" sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 32vw"></a><a class="photo-open media-card" href="./client-8.webp"><img src="./client-8.webp" alt="SHAGGY в зелёной куртке и очках" loading="lazy" width="853" height="1280" decoding="async" srcset="./client-8-w360.webp 360w, ./client-8-w720.webp 720w, ./client-8.webp 853w" sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 32vw"></a><a class="photo-open media-card" href="./client-11.webp"><img src="./client-11.webp" alt="Студийный портрет SHAGGY в полный рост" loading="lazy" width="1024" height="1280" decoding="async" srcset="./client-11-w360.webp 360w, ./client-11-w720.webp 720w, ./client-11.webp 1024w" sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 32vw"></a><a class="photo-open media-card" href="./nov20-headphones.webp"><img style="object-position:50% 35%" src="./nov20-headphones.webp" alt="Портрет SHAGGY в голубых наушниках" loading="lazy" width="853" height="1280" decoding="async" srcset="./nov20-headphones-w360.webp 360w, ./nov20-headphones-w720.webp 720w, ./nov20-headphones.webp 853w" sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 32vw"></a><a class="photo-open media-card" href="./client-20.webp"><img src="./client-20.webp" alt="Чёрно-белый портрет SHAGGY" loading="lazy" width="1280" height="1280" decoding="async" srcset="./client-20-w360.webp 360w, ./client-20-w720.webp 720w, ./client-20.webp 1280w" sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 32vw"></a><a class="photo-open media-card" href="./client-13.webp"><img src="./client-13.webp" alt="SHAGGY за пультом в красном свете" loading="lazy" width="1280" height="1280" decoding="async" srcset="./client-13-w360.webp 360w, ./client-13-w720.webp 720w, ./client-13.webp 1280w" sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 32vw"></a><a class="photo-open media-card" href="./client-23.webp"><img src="./client-23.webp" alt="SHAGGY за пультом под светом прожекторов" loading="lazy" width="853" height="1280" decoding="async" srcset="./client-23-w360.webp 360w, ./client-23-w720.webp 720w, ./client-23.webp 853w" sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 32vw"></a><a class="photo-open media-card" href="./photo-8.webp"><img src="./photo-8.webp" alt="Портрет SHAGGY на сером фоне" loading="lazy" width="1200" height="1800" decoding="async" srcset="./photo-8-w360.webp 360w, ./photo-8-w720.webp 720w, ./photo-8.webp 1280w" sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 32vw"></a></div></div></section>
+<section class="stage-story" id="clubs"><h2>Где выступал <span>SHAGGY.</span></h2><p class="stage-lead">От камерных клубных вечеринок до масштабных фестивальных событий.</p><ul class="venue-grid" aria-label="Площадки">
+<li class="mark-gipsy"><img src="./gipsy-17.jpg" alt="VK Gipsy" loading="lazy" decoding="async"><span class="resident-stamp">Резидент</span></li>
+<li class="mark-kiki"><img src="./kiki-17.jpg" alt="KiKi" loading="lazy" decoding="async"><span class="resident-stamp">Резидент</span></li>
+<li class="mark-jolly"><img src="./jolly-17.jpg" alt="Jollyear Place" loading="lazy" decoding="async"><span class="resident-stamp">Резидент</span></li>
+<li class="mark-kultura"><img src="./kultura-17.jpg" alt="Kultura" loading="lazy" decoding="async"><span class="resident-stamp">Резидент</span></li>
+<li class="mark-prof"><img src="./prof-17.jpg" alt="Profsoyuz" loading="lazy" decoding="async"><span class="resident-stamp">Резидент</span></li>
+<li class="mark-laski"><svg viewBox="0 0 160 60" role="img" aria-label="Laski"><defs><filter id="laski-ink" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2 -1 -1 0 0"/></filter></defs><image href="./laski.webp" width="160" height="160" y="-50" filter="url(#laski-ink)"/></svg><span class="resident-stamp">Резидент</span></li>
+<li class="mark-lookin"><img src="./lookin-17.jpg" alt="Lookin Rooms" loading="lazy" decoding="async"></li>
+<li class="mark-balagan"><img src="./balagan.webp" alt="Balagan" loading="lazy" decoding="async"></li>
+<li class="mark-bbb"><img src="./bbb-17.jpg" alt="Bla Bla Bar" loading="lazy" decoding="async"></li>
+<li class="mark-ice"><img src="./ice-17.jpg" alt="Ice Fights" loading="lazy" decoding="async"></li>
+<li class="mark-base"><img src="./base-17.jpg" alt="BASE" loading="lazy" decoding="async"></li>
+<li class="mark-pravda"><img src="./pravda-17.jpg" alt="Pravda" loading="lazy" decoding="async"></li>
+<li class="mark-graphite"><img src="./graphite.webp" alt="Графит" loading="lazy" decoding="async"></li>
+<li class="mark-arbat"><img src="./arbat.webp" alt="Arbat Hall" loading="lazy" decoding="async"></li>
+<li class="mark-iv"><img src="./iv-17.jpg" alt="Izvestia Hall" loading="lazy" decoding="async"></li>
+<li class="mark-stadium"><img src="./stadium.webp" alt="VK Stadium" loading="lazy" decoding="async"></li>
+<li class="mark-atmo"><img src="./atmo.webp" alt="Atmosphere" loading="lazy" decoding="async"></li></ul></section><section class="festival-story"><img src="./client-1.webp" alt="SHAGGY на сцене перед публикой" loading="lazy" width="1280" height="853" decoding="async" srcset="./client-1-w360.webp 360w, ./client-1-w720.webp 720w, ./client-1.webp 1280w" sizes="(max-width:700px) 100vw, 52vw"><div><h2>Большая сцена.</h2><p>Russian Style Festival, Tavrida.Art, Organic People, Afro Russia Fest, Summer Fest Moscow и другие музыкальные события.</p></div></section><section class="b2b-story" id="b2b"><div class="b2b-copy"><h2>B2B <b>&amp;</b> <span>F2F</span></h2><p>SHAGGY и его команда одними из первых в России начали играть в форматах B2B и F2F.</p><p>В центре события — два пульта, диалог артистов и энергия публики.</p></div><div class="b2b-photos"><a class="photo-open" href="./b2b-0.webp"><img src="./b2b-0.webp" alt="B2B и F2F — SHAGGY на выступлении" loading="lazy" width="1280" height="1280" decoding="async" srcset="./b2b-0-w360.webp 360w, ./b2b-0-w720.webp 720w, ./b2b-0.webp 1280w" sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 32vw"></a><a class="photo-open" href="./nov20-b2b-booth.webp"><img src="./nov20-b2b-booth.webp" alt="Артисты за пультом во время сета B2B" loading="lazy" width="1280" height="1280" decoding="async" srcset="./nov20-b2b-booth-w360.webp 360w, ./nov20-b2b-booth-w720.webp 720w, ./nov20-b2b-booth.webp 1280w" sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 32vw"></a><a class="photo-open" href="./nov20-b2b-overhead.webp"><img src="./nov20-b2b-overhead.webp" alt="Вид сверху на DJ-пульт и публику" loading="lazy" width="1280" height="1280" decoding="async" srcset="./nov20-b2b-overhead-w360.webp 360w, ./nov20-b2b-overhead-w720.webp 720w, ./nov20-b2b-overhead.webp 1280w" sizes="(max-width:700px) 90vw, (max-width:1000px) 45vw, 32vw"></a></div></section><section class="music-story"><h2>За пределами жанров.</h2><p class="genre-line">От Afro и Latino до House, EDM, Big Room, Hip-Hop и Pop.</p><div class="story-columns"><p>В одном сете SHAGGY соединяет ритмы разных культур и свободно переходит от одного жанра к другому.</p><p>Знакомые треки звучат по-новому в авторских эдитах, мэшапах и Shaggy Blends.</p></div></section><section class="artist-context"><h2>На одной сцене.</h2><p>Артисты, с которыми SHAGGY выступал на одних мероприятиях.</p><p class="artist-names">Willy William · Тимати · Big Baby Tape · Ruger · SODA LUV · BUSHIDO ZHO · FRIENDLY THUG 52 NGG · ALBLAK 52 · Toxi$ · Lil Pump · ПОЛКА · Karna.val · Егор Крид · G-POL · Moreart · NEXTIME · YUNGWAY · unki · Wipo</p><div class="context-photos" aria-label="Фотографии с артистами">
+<div class="photo-row"><a class="photo-open artist-reveal" style="--photo-delay:0ms;--ratio:0.80000" href="./client-14.webp"><img src="./client-14.webp" alt="SHAGGY — совместный кадр на музыкальном событии" loading="lazy" width="1024" height="1280" decoding="async" srcset="./client-14-w360.webp 360w, ./client-14-w720.webp 720w, ./client-14.webp 1024w" sizes="(max-width:700px) 46vw, 24vw"></a>
+<a class="photo-open artist-reveal" style="--photo-delay:50ms;--ratio:1.00000" href="./client-25.webp"><img src="./client-25.webp" alt="SHAGGY — совместный кадр на музыкальном событии" loading="lazy" width="1278" height="1278" decoding="async" srcset="./client-25-w360.webp 360w, ./client-25-w720.webp 720w, ./client-25.webp 1278w" sizes="(max-width:700px) 46vw, 24vw"></a>
+<a class="photo-open artist-reveal landscape" style="--photo-delay:100ms;--ratio:1.50059" href="./client-24.webp"><img src="./client-24.webp" alt="SHAGGY — совместный кадр на музыкальном событии" loading="lazy" width="1280" height="853" decoding="async" srcset="./client-24-w360.webp 360w, ./client-24-w720.webp 720w, ./client-24.webp 1280w" sizes="(max-width:700px) 94vw, 36vw"></a>
+<a class="photo-open artist-reveal" style="--photo-delay:150ms;--ratio:1.00000" href="./client-3.webp"><img src="./client-3.webp" alt="SHAGGY — совместный кадр на музыкальном событии" loading="lazy" width="1280" height="1280" decoding="async" srcset="./client-3-w360.webp 360w, ./client-3-w720.webp 720w, ./client-3.webp 1280w" sizes="(max-width:700px) 46vw, 24vw"></a></div>
+<div class="photo-row"><a class="photo-open artist-reveal" style="--photo-delay:0ms;--ratio:1.00000" href="./client-4.webp"><img src="./client-4.webp" alt="SHAGGY — совместный кадр на музыкальном событии" loading="lazy" width="1280" height="1280" decoding="async" srcset="./client-4-w360.webp 360w, ./client-4-w720.webp 720w, ./client-4.webp 1280w" sizes="(max-width:700px) 46vw, 24vw"></a>
+<a class="photo-open artist-reveal" style="--photo-delay:50ms;--ratio:1.00000" href="./client-5.webp"><img src="./client-5.webp" alt="SHAGGY — совместный кадр на музыкальном событии" loading="lazy" width="1280" height="1280" decoding="async" srcset="./client-5-w360.webp 360w, ./client-5-w720.webp 720w, ./client-5.webp 1280w" sizes="(max-width:700px) 46vw, 24vw"></a>
+<a class="photo-open artist-reveal" style="--photo-delay:100ms;--ratio:1.00000" href="./client-16.webp"><img src="./client-16.webp" alt="SHAGGY — совместный кадр на музыкальном событии" loading="lazy" width="1280" height="1280" decoding="async" srcset="./client-16-w360.webp 360w, ./client-16-w720.webp 720w, ./client-16.webp 1280w" sizes="(max-width:700px) 46vw, 24vw"></a>
+<a class="photo-open artist-reveal" style="--photo-delay:150ms;--ratio:1.00000" href="./client-17.webp"><img src="./client-17.webp" alt="SHAGGY — совместный кадр на музыкальном событии" loading="lazy" width="1280" height="1280" decoding="async" srcset="./client-17-w360.webp 360w, ./client-17-w720.webp 720w, ./client-17.webp 1280w" sizes="(max-width:700px) 46vw, 24vw"></a></div>
+<div class="photo-row"><a class="photo-open artist-reveal" style="--photo-delay:0ms;--ratio:0.80000" href="./client-21.webp"><img src="./client-21.webp" alt="SHAGGY — совместный кадр на музыкальном событии" loading="lazy" width="1024" height="1280" decoding="async" srcset="./client-21-w360.webp 360w, ./client-21-w720.webp 720w, ./client-21.webp 1024w" sizes="(max-width:700px) 46vw, 24vw"></a>
+<a class="photo-open artist-reveal" style="--photo-delay:50ms;--ratio:0.75000" href="./client-22.webp"><img src="./client-22.webp" alt="SHAGGY — совместный кадр на музыкальном событии" loading="lazy" width="960" height="1280" decoding="async" srcset="./client-22-w360.webp 360w, ./client-22-w720.webp 720w, ./client-22.webp 960w" sizes="(max-width:700px) 46vw, 24vw"></a>
+<a class="photo-open artist-reveal" style="--photo-delay:100ms;--ratio:0.75000" href="./nov20-trio.webp"><img style="object-position:50% 22%" src="./nov20-trio.webp" alt="SHAGGY с артистами после выступления" loading="lazy" width="960" height="1280" decoding="async" srcset="./nov20-trio-w360.webp 360w, ./nov20-trio-w720.webp 720w, ./nov20-trio.webp 960w" sizes="(max-width:700px) 46vw, 24vw"></a>
+<a class="photo-open artist-reveal landscape" style="--photo-delay:150ms;--ratio:1.50059" href="./client-0.webp"><img src="./client-0.webp" alt="SHAGGY — совместный кадр с артистами" loading="lazy" width="1280" height="853" decoding="async" srcset="./client-0-w360.webp 360w, ./client-0-w720.webp 720w, ./client-0.webp 1280w" sizes="(max-width:700px) 94vw, 36vw"></a></div></div></section><section class="project-story"><div><h2>Больше, чем музыка.</h2><p>SHAGGY — музыкальный директор проекта D12. Он придумывает концепции вечеринок и разрабатывает новые форматы клубных событий.</p><span class="project-mark" aria-hidden="true">D12</span></div><img src="./client-12.webp" alt="Творческий процесс и работа над музыкой" loading="lazy" width="1280" height="1280" decoding="async" srcset="./client-12-w360.webp 360w, ./client-12-w720.webp 720w, ./client-12.webp 1280w" sizes="(max-width:700px) 100vw, 52vw"></section>
+<section class="live-library" id="live"><h2>Энергия вживую.</h2><div class="live-strip" id="live-clips"><article><video controls muted loop playsinline webkit-playsinline preload="none" poster="./live-poster-2.jpg" src="./client-live-2.mp4"></video></article><article><video controls muted loop playsinline webkit-playsinline preload="none" poster="./live-poster-1.jpg" src="./client-live-1.mp4"></video></article><article><video controls muted loop playsinline webkit-playsinline preload="none" poster="./live-poster-4.jpg" src="./client-live-4.mp4"></video></article><article><video controls muted loop playsinline webkit-playsinline preload="none" poster="./live-poster-0.jpg" src="./client-live-0.mp4"></video></article><article><video controls muted loop playsinline webkit-playsinline preload="none" poster="./live-poster-6.jpg" src="./client-live-6.mp4"></video></article><article><video controls muted loop playsinline webkit-playsinline preload="none" poster="./live-poster-3.jpg" src="./client-live-3.mp4"></video></article><article class="live-square"><video controls muted loop playsinline webkit-playsinline preload="none" poster="./live-poster-5546.jpg" src="./client-live-5546.mp4"></video></article></div><div class="venue-nav live-nav"><button aria-label="Предыдущее видео" aria-controls="live-clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button><output aria-live="off">1 / 7</output><button aria-label="Следующее видео" aria-controls="live-clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button></div></section>
+<section class="contact reference-footer" id="contact"><div class="contact-poster"><p class="footer-statement reveal">Встретимся по ту сторону пульта.</p><div class="footer-platforms"><a href="https://www.instagram.com/dj.shaggy_13/" target="_blank" rel="noopener">Instagram <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 25 25 7M7 7h18v18" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="https://t.me/airshaggy" target="_blank" rel="noopener">Telegram <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 25 25 7M7 7h18v18" stroke="currentColor" stroke-width="1.6"/></svg></a><a href="https://t.me/SHAGGYAIR13" target="_blank" rel="noopener">Букинг <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 25 25 7M7 7h18v18" stroke="currentColor" stroke-width="1.6"/></svg></a></div><a class="rider-link" href="rider.html">Технический райдер <span aria-hidden="true">↗</span></a></div><p class="footer-name"><img src="./shaggy-chrome.png" alt="SHAGGY" width="2172" height="724" decoding="async"></p><footer><span>© SHAGGY 2026</span><span>DJ & ARTIST</span><a href="#home">НАВЕРХ ↑</a></footer></section></main>
+<dialog id="lightbox" aria-label="Просмотр фотографий">
+  <button class="close" type="button" aria-label="Закрыть фотографию"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <img alt="">
+  <div class="photo-nav" role="group" aria-label="Переключение фотографий">
+    <button type="button" aria-label="Предыдущая фотография"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+    <output aria-live="polite"></output>
+    <button type="button" aria-label="Следующая фотография"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+  </div>
+</dialog><script src="app.js?v=17-portrait1"></script><script defer src="./hero.js?v=inline-preview"></script></body></html>

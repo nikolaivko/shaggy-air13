@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Технический райдер — DJ SHAGGY</title>
+  <link rel="icon" href="./shaggy-chrome.png" type="image/png">
+  <link rel="stylesheet" href="style.css?v=17-flat">
+  <style>
+    .rider {
+      --accent: var(--silver);
+      --rule: #f0f0ed29;
+      width: min(100%, 1120px);
+      margin: auto;
+      padding: 0 var(--pad) clamp(48px, 8vw, 100px);
+    }
+    .rider-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 76px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .rider-tools img {
+      width: clamp(90px, 11vw, 132px);
+      height: auto;
+    }
+    .rider-back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 15px;
+    }
+    .rider-back:hover { color: var(--accent); }
+    .rider h1 {
+      margin: clamp(38px, 7vw, 92px) 0 clamp(32px, 6vw, 72px);
+      font-size: clamp(38px, 7.4vw, 94px);
+      letter-spacing: -.045em;
+      line-height: 1;
+    }
+    .rider-block {
+      display: grid;
+      grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr);
+      gap: 12px 32px;
+      border-top: 1px solid var(--rule);
+      padding: clamp(20px, 3vw, 32px) 0;
+    }
+    .rider-block h2 {
+      font-size: clamp(22px, 2.4vw, 30px);
+      letter-spacing: -.025em;
+      line-height: 1.16;
+    }
+    .rider-block h2 span { color: inherit; }
+    .rider-block ul { margin: 0; padding-left: 1.1em; }
+    .rider-model { white-space: nowrap; }
+    .rider-block li::marker { color: inherit; }
+    .rider-block li + li, .rider-note p + p { margin-top: .4em; }
+    .rider-note {
+      border-block: 1px solid var(--rule);
+      background: var(--surface);
+      padding-inline: clamp(14px, 2vw, 24px);
+    }
+    @media (max-width: 670px) {
+      .rider-block { grid-template-columns: 1fr; }
+    }
+    @page { size: A4; margin: 17mm 19mm; }
+    @media print {
+      body { background: #fff; color: #151515; font-size: 11pt; }
+      .rider { --accent: #151515; --rule: #bbb; width: auto; padding: 0; }
+      .rider-tools { display: none; }
+      .rider h1 { margin: 0 0 20px; font-size: 32pt; }
+      .rider-block { display: block; padding: 9px 0; break-inside: avoid; }
+      .rider-block h2 { margin-bottom: 6px; font-size: 15pt; }
+      .rider-note { background: transparent; }
+    }
+  </style>
+<link rel="stylesheet" href="brand.css?v=17-flat">
+</head>
+<body>
+<svg class="brand-filter" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="chrome-cutout" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="luminanceToAlpha"/>
+      <feComponentTransfer result="cutout">
+        <feFuncA type="linear" slope="40" intercept="-0.8"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="cutout" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+
+  <main class="rider">
+    <div class="rider-tools">
+      <img src="./shaggy-chrome.png" alt="DJ SHAGGY" width="2172" height="724">
+      <a class="rider-back" href="index.html">← На главную</a>
+    </div>
+    <h1>Технический райдер</h1>
+    <section class="rider-block">
+      <h2><span>1.</span> DJ-оборудование</h2>
+      <ul>
+        <li>2 × Pioneer DJ <span class="rider-model">CDJ-3000</span> / <span class="rider-model">CDJ-3000X</span></li>
+        <li>2 × Pioneer DJ <span class="rider-model">CDJ-2000NXS2</span> / <span class="rider-model">CDJ-2000NXS</span></li>
+        <li>1 × Pioneer DJ <span class="rider-model">DJM-A9</span></li>
+        <li>Допустимая альтернатива микшера — Pioneer DJ <span class="rider-model">DJM-900NXS2</span>.</li>
+      </ul>
+    </section>
+    <section class="rider-block">
+      <h2><span>2.</span> Подключение</h2>
+      <ul>
+        <li>CDJ должны быть соединены между собой через PRO DJ LINK.</li>
+        <li>Необходимо обеспечить корректное подключение и работу всего оборудования.</li>
+        <li>Оборудование должно быть полностью готово к выступлению до выхода артиста.</li>
+      </ul>
+    </section>
+    <section class="rider-block">
+      <h2><span>3.</span> Мониторинг</h2>
+      <ul>
+        <li>Одна профессиональная мониторная акустическая система в DJ-зоне.</li>
+        <li>Независимая регулировка громкости монитора.</li>
+        <li>Чистый звук без искажений.</li>
+      </ul>
+    </section>
+    <section class="rider-block">
+      <h2><span>4.</span> DJ-зона</h2>
+      <ul>
+        <li>Устойчивая и просторная DJ-стойка.</li>
+        <li>Достаточное пространство для размещения оборудования.</li>
+        <li>Свободный доступ к DJ-оборудованию.</li>
+        <li>DJ-зона должна быть подготовлена до начала выступления.</li>
+      </ul>
+    </section>
+    <section class="rider-block rider-note">
+      <h2><span>5.</span> Важно</h2>
+      <div>
+        <p>Любые замены оборудования должны быть предварительно согласованы с артистом или его представителем.</p>
+        <p>Всё оборудование должно находиться в исправном состоянии.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
