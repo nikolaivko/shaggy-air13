@@ -682,10 +682,13 @@ header.reference-nav .menu-button { margin-right: -8px; }
   #clubs .venue-grid li:nth-child(n+7) { height: clamp(80px, 21vw, 120px); }
   #clubs .venue-grid li:nth-child(n+7) img { margin-top: 4%; }
 }
-@media (min-width: 601px) and (max-width: 950px) {
+@media (min-width: 601px) {
   #clubs .venue-grid li { width: 20%; }
   #clubs .venue-grid li:nth-child(-n+6) { width: 16.6666%; }
-  #clubs .venue-grid li:nth-last-child(-n+6) { width: 16.6666%; }
+}
+@media (max-width: 600px) {
+  #clubs .venue-grid li:nth-child(13) { margin-left: 16.6666%; }
+  #clubs .venue-grid li:nth-child(14) { margin-right: 16.6666%; }
 }
 
 /* Same arrows, travel and counters in both viewers. */
